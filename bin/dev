@@ -1,2 +1,7 @@
 #!/usr/bin/env ruby
-exec "./bin/rails", "server", *ARGV
+unless system("gem list foreman -i --silent")
+  puts "Installing foreman..."
+  system("gem install foreman") || exit(1)
+end
+
+exec "foreman", "start", "-f", "Procfile.dev", *ARGV

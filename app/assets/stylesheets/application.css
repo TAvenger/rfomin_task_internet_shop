@@ -8,3 +8,37 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+.items-status {
+  min-height: 1.5em;
+}
+
+.cart {
+  margin-top: 2rem;
+}
+
+.cart h2 {
+  margin-bottom: 0.5rem;
+}
+
+.cart-status {
+  min-height: 1.5em;
+}
+
+.cart-status.success {
+  color: green;
+}
+
+.cart-status.error {
+  color: red;
+}
+
+.items-table input[type="number"] {
+  width: 5rem;
+}
+
+.items-table th,
+.items-table td {
+  padding: 0.5rem 2rem;
+  text-align: left;
+}

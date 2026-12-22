@@ -20,7 +20,7 @@
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
-    <%= javascript_importmap_tags %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
   </head>
 
   <body>
@@ -29,6 +29,9 @@
         <%= current_user.email %> (<%= current_user.role %>)
         <%= link_to "Edit profile", edit_user_registration_path %>
         <%= button_to "Sign out", destroy_user_session_path, method: :delete %>
+        <%= link_to "Home", root_path %>
+        <%= link_to "Items", items_path %>
+        <%= link_to "Orders", orders_path %>
       </nav>
     <% end %>
     <% if notice %><p class="notice"><%= notice %></p><% end %>
