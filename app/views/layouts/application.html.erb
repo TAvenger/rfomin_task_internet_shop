@@ -24,6 +24,15 @@
   </head>
 
   <body>
+    <% if user_signed_in? %>
+      <nav>
+        <%= current_user.email %> (<%= current_user.role %>)
+        <%= link_to "Edit profile", edit_user_registration_path %>
+        <%= button_to "Sign out", destroy_user_session_path, method: :delete %>
+      </nav>
+    <% end %>
+    <% if notice %><p class="notice"><%= notice %></p><% end %>
+    <% if alert %><p class="alert"><%= alert %></p><% end %>
     <%= yield %>
   </body>
 </html>
