@@ -69,7 +69,7 @@ export default function EditItemApp({ itemId }) {
         throw new Error(body.error || `Update failed (${response.status})`)
       }
 
-      Turbo.visit("/items")
+      Turbo.visit("/")
     } catch (e) {
       setError(e.message)
       setSaving(false)
@@ -116,7 +116,7 @@ export default function EditItemApp({ itemId }) {
       <p className={`items-status${error ? " alert" : ""}`}>{error}</p>
 
       <button type="submit" disabled={saving}>{saving ? "Saving..." : "Save"}</button>
-      <a href="/items" className="cancel-link">Cancel</a>
+      <a href="/" className="cancel-link">Cancel</a>
     </form>
   )
 }

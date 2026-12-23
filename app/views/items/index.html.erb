@@ -1,5 +1,0 @@
-<h1>Items</h1>
-<% if current_user.admin? %>
-  <p><%= link_to "Add new item", "/items/new" %></p>
-<% end %>
-<div id="items-app" data-admin="<%= current_user.admin? %>"></div>

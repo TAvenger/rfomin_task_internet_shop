@@ -1,3 +1,4 @@
-<h1> Internet Shop </h1>
-<p> Welcome, <%= current_user.first_name %> <%= current_user.last_name %> </p>
-<p><%= link_to "Make your order!", items_path %></p>
+<% if current_user.admin? %>
+  <p><%= link_to "Add new item", "/items/new" %></p>
+<% end %>
+<div id="items-app" data-admin="<%= current_user.admin? %>"></div>
