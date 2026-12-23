@@ -12,4 +12,12 @@ class User < ApplicationRecord
   def admin?
     role == "admin"
   end
+
+  def active_for_authentication?
+    super && !deleted?
+  end
+
+  def inactive_message
+    deleted? ? :deleted_account : super
+  end
 end

@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  devise_for :users
+  devise_for :users, controllers: { registrations: "users/registrations" }
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -23,6 +23,8 @@ Rails.application.routes.draw do
   post "/orders", to: "orders#create"
 
   get "/users", to: "users#index"
+  get "/users/new", to: "users#new"
+  post "/users/create", to: "users#create"
   get "/users/:id", to: "users#show"
   get "/users/:id/edit", to: "users#edit"
   patch "/users/:id", to: "users#update"

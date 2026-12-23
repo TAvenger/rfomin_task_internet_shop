@@ -8,11 +8,17 @@ function csrfToken() {
 }
 
 export default function EditUserApp({ userId }) {
-  const [form, setForm] = useState(null)
+  const isNew = !userId
+  const [form, setForm] = useState(
+    isNew
+      ? { first_name: "", last_name: "", email: "", role: "user", password: "", deleted: false }
+      : null
+  )
   const [error, setError] = useState(null)
   const [saving, setSaving] = useState(false)
 
   useEffect(() => {
+    if (isNew) return
     const controller = new AbortController()
 
     async function load() {
@@ -28,6 +34,7 @@ export default function EditUserApp({ userId }) {
           last_name: user.last_name || "",
           email: user.email || "",
           role: user.role || "user",
+          deleted: Boolean(user.deleted),
           password: ""
         })
       } catch (e) {
@@ -37,26 +44,27 @@ export default function EditUserApp({ userId }) {
 
     load()
     return () => controller.abort()
-  }, [userId])
+  }, [userId, isNew])
 
   function handleChange(e) {
-    setForm({ ...form, [e.target.name]: e.target.value })
+    const { name, type, value, checked } = e.target
+    setForm({ ...form, [name]: type === "checkbox" ? checked : value })
   }
 
-  // Expected backend contract: PATCH /users/:id with { user: { ... } },
-  // responding 2xx on success or non-2xx with JSON { error: "..." } on failure.
+  // Expected backend contract: PATCH /users/:id (edit) or POST /users/create (new) with
+  // { user: { ... } }, responding 2xx on success or non-2xx with JSON { error: "..." } on failure.
   async function handleSubmit(e) {
     e.preventDefault()
     setSaving(true)
     setError(null)
 
-    // A blank password means "keep the current one"
+    // A blank password means "keep the current one" when editing
     const { password, ...rest } = form
     const user = password ? { ...rest, password } : rest
 
     try {
-      const response = await fetch(`/users/${userId}`, {
-        method: "PATCH",
+      const response = await fetch(isNew ? "/users/create" : `/users/${userId}`, {
+        method: isNew ? "POST" : "PATCH",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
@@ -67,7 +75,7 @@ export default function EditUserApp({ userId }) {
 
       if (!response.ok) {
         const body = await response.json().catch(() => ({}))
-        throw new Error(body.error || `Update failed (${response.status})`)
+        throw new Error(body.error || `${isNew ? "Create" : "Update"} failed (${response.status})`)
       }
 
       Turbo.visit("/users")
@@ -108,21 +116,29 @@ export default function EditUserApp({ userId }) {
       </div>
 
       <div className="field">
-        <label htmlFor="password">New password</label>
+        <label htmlFor="password">{isNew ? "Password" : "New password"}</label>
         <input
           id="password"
           name="password"
           type="password"
           autoComplete="new-password"
-          placeholder="Leave blank to keep current"
+          placeholder={isNew ? "" : "Leave blank to keep current"}
+          required={isNew}
           value={form.password}
           onChange={handleChange}
         />
       </div>
 
+      <div className="field">
+        <label htmlFor="deleted">
+          <input id="deleted" name="deleted" type="checkbox" checked={form.deleted} onChange={handleChange} />
+          {" "}Deleted
+        </label>
+      </div>
+
       <p className={`items-status${error ? " alert" : ""}`}>{error}</p>
 
-      <button type="submit" disabled={saving}>{saving ? "Saving..." : "Save"}</button>
+      <button type="submit" disabled={saving}>{saving ? "Saving..." : isNew ? "Create" : "Save"}</button>
       <a href="/users" className="cancel-link">Cancel</a>
     </form>
   )

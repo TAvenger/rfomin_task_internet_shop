@@ -23,7 +23,7 @@ export default function ItemRow({ item, maxQuantity, isAdmin, onAdd }) {
           aria-label={`Quantity of ${item.name}`}
         />
       </td>
-      {isAdmin && <td>{item.deleted ? "Yes" : "No"}</td>}
+      {isAdmin && <td>{item.deleted ? "Yes" : ""}</td>}
       <td>
         <button type="button" disabled={item.deleted} onClick={() => onAdd(item, quantity)}>
           Add to cart

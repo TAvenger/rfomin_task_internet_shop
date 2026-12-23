@@ -5,15 +5,12 @@ class CreateUsers < ActiveRecord::Migration[8.1]
       t.string :last_name, null: false
       t.string :role, null: false, default: "user"
 
-      ## Devise: database_authenticatable
       t.string :email, null: false, default: ""
       t.string :encrypted_password, null: false, default: ""
 
-      ## Devise: recoverable
       t.string :reset_password_token
       t.datetime :reset_password_sent_at
 
-      ## Devise: rememberable
       t.datetime :remember_created_at
 
       t.timestamps

@@ -43,6 +43,7 @@ export default function UsersApp() {
               <th>Last name</th>
               <th>Email</th>
               <th>Role</th>
+              <th>Deleted</th>
               <th></th>
             </tr>
           </thead>
@@ -54,6 +55,7 @@ export default function UsersApp() {
                 <td>{user.last_name}</td>
                 <td>{user.email}</td>
                 <td>{user.role}</td>
+                <td>{user.deleted ? "Yes" : ""}</td>
                 <td>
                   <a href={`/users/${user.id}/edit`}>Edit</a>
                 </td>
