@@ -1,9 +1,11 @@
 class OrdersController < ApplicationController
+  MAX_QUANTITY = 99
+
   def index
     respond_to do |format|
       format.html
       format.json do
-        orders = current_user.orders.includes(orders_descriptions: :item).order(:id)
+        orders = current_user.orders.includes(orders_descriptions: :item).order(id: :desc)
         render json: orders.map { |order|
           {
             id: order.id,
@@ -28,13 +30,14 @@ class OrdersController < ApplicationController
     ids = lines.map { |l|
       l[:item_id].to_i
     }
-    items_by_id = Item.where(id: ids).index_by(&:id)
+    items_by_id = Item.visible.where(id: ids).index_by(&:id)
 
     amount = 0
     rows = lines.map do |line|
       item = items_by_id[line[:item_id].to_i]
+      raise ArgumentError, "Invalid item" if item.nil?
       quantity = Integer(line[:quantity], exception: false)
-      raise ArgumentError, "Invalid quantity" if quantity.nil? || quantity < 1
+      raise ArgumentError, "Invalid quantity" if quantity.nil? || quantity < 1 || quantity > MAX_QUANTITY
       amount = amount + item.price * quantity
       { item: item, quantity: quantity }
     end
@@ -42,12 +45,12 @@ class OrdersController < ApplicationController
     user_id = current_user.id
     order = nil
     ActiveRecord::Base.transaction do
-      order = Order.create(
+      order = Order.create!(
         user_id: user_id,
         amount: amount
       )
       rows.each do |row|
-        OrdersDescription.create(
+        OrdersDescription.create!(
           order_id: order.id,
           item_id: row[:item].id,
           quantity: row[:quantity]

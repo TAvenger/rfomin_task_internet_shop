@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-export default function ItemRow({ item, maxQuantity, onAdd }) {
+export default function ItemRow({ item, maxQuantity, isAdmin, onAdd }) {
   const [quantity, setQuantity] = useState(1)
 
   function handleChange(e) {
@@ -23,10 +23,14 @@ export default function ItemRow({ item, maxQuantity, onAdd }) {
           aria-label={`Quantity of ${item.name}`}
         />
       </td>
+      {isAdmin && <td>{item.deleted ? "Yes" : "No"}</td>}
       <td>
-        <button type="button" onClick={() => onAdd(item, quantity)}>
+        <button type="button" disabled={item.deleted} onClick={() => onAdd(item, quantity)}>
           Add to cart
         </button>
+        {isAdmin && (
+          <a href={`/items/${item.id}/edit`} className="cancel-link">Edit</a>
+        )}
       </td>
     </tr>
   )

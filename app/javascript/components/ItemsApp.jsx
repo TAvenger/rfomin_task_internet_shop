@@ -8,7 +8,8 @@ function csrfToken() {
   return document.querySelector("meta[name='csrf-token']")?.content
 }
 
-export default function ItemsApp() {
+export default function ItemsApp({ admin }) {
+  const isAdmin = admin === "true"
   const [query, setQuery] = useState("")
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
@@ -119,12 +120,13 @@ export default function ItemsApp() {
               <th>Description</th>
               <th>Price</th>
               <th>Quantity</th>
+              {isAdmin && <th>Deleted</th>}
               <th></th>
             </tr>
           </thead>
           <tbody>
             {items.map((item) => (
-              <ItemRow key={item.id} item={item} maxQuantity={MAX_QUANTITY} onAdd={addToCart} />
+              <ItemRow key={item.id} item={item} maxQuantity={MAX_QUANTITY} isAdmin={isAdmin} onAdd={addToCart} />
             ))}
           </tbody>
         </table>

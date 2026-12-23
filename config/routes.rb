@@ -13,6 +13,11 @@ Rails.application.routes.draw do
   root "home#index"
 
   get "/items", to: "items#index"
+  get "/items/new", to: "items#new"
+  get "/items/:id", to: "items#show"
+  get "/items/:id/edit", to: "items#edit"
+  patch "/items/:id", to: "items#update"
+  post "/items", to: "items#create"
 
   get "/orders", to: "orders#index"
   post "/orders", to: "orders#create"

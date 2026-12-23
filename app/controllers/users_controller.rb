@@ -12,16 +12,24 @@ class UsersController < ApplicationController
   end
 
   def show
-    user = User.find_by(id: params[:id])
-    return render json: { error: "Not found" }, status: :not_found unless user
-    render json: user.as_json(only: [ :id, :first_name, :last_name, :email, :role ])
+    respond_to do |format|
+      format.html { redirect_to "/users/#{params[:id]}/edit" }
+      format.json do
+        user = User.find_by(id: params[:id].to_i)
+        if user.nil?
+          render json: { error: "User not found" }, status: :not_found
+        else
+          render json: user.as_json(only: [ :id, :first_name, :last_name, :email, :role ])
+        end
+      end
+    end
   end
 
   def edit
     respond_to do |format|
       format.html
       format.json do
-        user = User.find_by(id: params["id"].to_i)
+        user = User.find_by(id: params[:id].to_i)
         if user.nil?
           render json: { error: "User not found" }, status: :not_found
         else
