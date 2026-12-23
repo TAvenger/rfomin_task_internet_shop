@@ -25,13 +25,20 @@
 
   <body>
     <% if user_signed_in? %>
-      <nav>
-        <%= current_user.email %> (<%= current_user.role %>)
-        <%= link_to "Edit profile", edit_user_registration_path %>
-        <%= button_to "Sign out", destroy_user_session_path, method: :delete %>
-        <%= link_to "Home", root_path %>
-        <%= link_to "Items", items_path %>
-        <%= link_to "Orders", orders_path %>
+      <nav class="main-nav">
+        <div class="nav-links">
+          <%= link_to "Home", root_path %>
+          <%= link_to "Items", items_path %>
+          <%= link_to "My Orders", orders_path %>
+          <% if current_user.admin? %>
+            <%= link_to "Users", "/users" %>
+          <% end %>
+        </div>
+        <div class="nav-user">
+          <span><%= current_user.email %> (<%= current_user.role %>)</span>
+          <%= link_to "Edit profile", edit_user_registration_path %>
+          <%= button_to "Sign out", destroy_user_session_path, method: :delete %>
+        </div>
       </nav>
     <% end %>
     <% if notice %><p class="notice"><%= notice %></p><% end %>

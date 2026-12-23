@@ -11,7 +11,14 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   root "home#index"
+
   get "/items", to: "items#index"
+
   get "/orders", to: "orders#index"
   post "/orders", to: "orders#create"
+
+  get "/users", to: "users#index"
+  get "/users/:id", to: "users#show"
+  get "/users/:id/edit", to: "users#edit"
+  patch "/users/:id", to: "users#update"
 end

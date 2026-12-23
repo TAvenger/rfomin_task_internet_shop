@@ -11,4 +11,14 @@ class ApplicationController < ActionController::Base
     devise_parameter_sanitizer.permit(:sign_up, keys: [ :first_name, :last_name ])
     devise_parameter_sanitizer.permit(:account_update, keys: [ :first_name, :last_name ])
   end
+
+  def require_admin
+    if !current_user.admin?
+      error_message = "You don't have required permissions"
+      respond_to do |format|
+        format.html { redirect_to root_path, alert: error_message }
+        format.json { render json: { error: error_message }, status: :forbidden }
+      end
+    end
+  end
 end

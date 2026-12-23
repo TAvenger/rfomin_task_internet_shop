@@ -65,7 +65,7 @@ export default function Cart({
           </table>
 
           <button type="button" disabled={processing} onClick={onCheckout}>
-            {processing ? "Processing..." : "Pay"}
+            {processing ? "Processing..." : "Checkout"}
           </button>
         </>
       )}
